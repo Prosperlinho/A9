@@ -430,3 +430,102 @@ footer .a9-brand-word{color:#f5f8fc}
 .student-dashboard .eyebrow,.student-booking-panel .eyebrow,.student-wallet-card .eyebrow{color:#75e2cc}
 .student-wallet-label,.student-wallet-empty,.student-wallet-transaction span small{color:#a9bdcf}
 .student-wallet-activity-heading button{color:#75e2cc}
+
+/* ===== Kineo UX rebuild: Uber-style patterns, landing palette ===== */
+/* Sticky slim header */
+.topbar{position:sticky;top:0;height:64px;z-index:50;padding:0 max(5vw,18px);gap:22px}
+.brand{font-size:15px;letter-spacing:.01em;text-transform:none}
+/* Big touch targets, pill buttons */
+.primary-button,.secondary-button,.student-book-button,.wallet-action-primary,
+.wallet-action-secondary,.join-continue,.progress-button,.admin-danger-button{
+  min-height:52px;border-radius:999px;padding:14px 22px;font-size:15px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+button:active{transform:scale(.98)}
+.app-shell input,.app-shell select,.app-shell textarea{
+  min-height:54px;border-radius:14px;font-size:16px;padding:14px 16px;
+}
+/* Cards: softer radius, quieter borders */
+.booking-card,.estimate-card,.request-card,.earnings-card,.metric-card,
+.wallet-page-transactions,.rider-status-banner,.rider-dashboard-section,
+.rider-request-card,.rider-active-card,.settings-card,.rider-card,
+.review-card,.success-card,.student-dashboard-section,.student-wallet-card,
+.student-booking-panel,.help-faq-item,.verification-panel,.auth-form,
+.quick-access-panel,.selected-rider-card,.negotiation-room,.role-card{
+  border-radius:20px;border-color:rgba(174,204,226,.13);
+  box-shadow:0 10px 30px rgba(0,0,0,.22);
+}
+/* Headings: Uber-like hierarchy */
+.student-dashboard{padding-top:28px}
+.student-dashboard-header{margin-bottom:18px;align-items:center}
+.student-dashboard-header h1{font-size:clamp(26px,6vw,40px);margin:6px 0 0;letter-spacing:-.04em}
+.eyebrow{font-size:10px;letter-spacing:.14em}
+/* "Where to?" search bar */
+.where-to{
+  width:100%;display:flex;align-items:center;gap:14px;text-align:left;
+  padding:18px 20px;border-radius:999px;margin-bottom:14px;
+  background:#122f4d;border:1px solid rgba(117,226,204,.3);color:var(--ink);
+  box-shadow:0 16px 40px rgba(0,0,0,.3);
+}
+.where-to:hover{border-color:#75e2cc}
+.where-to-icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;
+  background:linear-gradient(135deg,#a6f1e0,#79c9ff);color:#061522}
+.where-to-text{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.where-to-text strong{font-size:19px;letter-spacing:-.02em}
+.where-to-text small{font-size:12px;color:#a9bdcf}
+.where-to>svg{color:#75e2cc;flex:none}
+.quick-chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.quick-chips button,.quick-chips a{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(180,211,232,.2);
+  color:#e7f1fa;font-size:13px;font-weight:800;text-decoration:none;
+}
+.quick-chips button:hover,.quick-chips a:hover{border-color:#75e2cc;color:#75e2cc}
+.student-dashboard-hero{grid-template-columns:1fr}
+/* List rows like Uber activity */
+.recent-ride-row,.rider-recent-row,.admin-earnings-row,.student-wallet-transaction{
+  padding:16px 4px;border-bottom:1px solid rgba(174,204,226,.12);
+}
+.recent-ride-icon,.rider-recent-icon,.empty-ride-icon{
+  width:44px;height:44px;border-radius:50%;background:rgba(117,226,204,.13);color:#75e2cc;flex:none;
+}
+.recent-ride-icon.cancelled{background:rgba(255,157,138,.13);color:#ffb39d}
+.recent-ride-row div strong{font-size:14px}
+.recent-ride-fare{font-size:15px;font-weight:800}
+/* Route inputs: dot to square */
+.booking-form-card .field-group{position:relative}
+.field-icon{border-radius:50%}
+.location-selection{border-radius:16px;padding:16px}
+.detail-row{border-radius:16px;padding:16px}
+/* Settings as a clean list */
+.settings-account-row,.settings-preference{padding:16px 4px;border-bottom:1px solid rgba(174,204,226,.12)}
+/* Bottom tab bar (mobile) */
+.bottom-nav{display:none}
+@media(max-width:760px){
+  .bottom-nav{
+    display:grid;grid-auto-flow:column;grid-auto-columns:1fr;
+    position:fixed;left:0;right:0;bottom:0;z-index:70;
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    background:rgba(7,19,33,.94);backdrop-filter:blur(16px);
+    border-top:1px solid rgba(174,204,226,.16);
+  }
+  .bottom-nav button{
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:7px 4px;border-radius:14px;background:none;color:#8fa7bc;
+    font-size:11px;font-weight:800;
+  }
+  .bottom-nav button.active{color:#75e2cc;background:rgba(117,226,204,.1)}
+  .app-shell{padding-bottom:86px}
+  .menu-button{display:none}
+  .profile-button span:last-child{display:none}
+  .student-dashboard,.rider-dashboard,.workspace,.settings-page{padding-left:18px;padding-right:18px}
+  /* Modals become bottom sheets */
+  .ride-cancel-overlay,.admin-review-overlay,.admin-confirm-overlay{
+    align-items:flex-end;padding:0;
+  }
+  .ride-cancel-modal,.admin-review-panel,.admin-confirm-card{
+    width:100%;border-radius:24px 24px 0 0;margin:0;
+    padding-bottom:calc(24px + env(safe-area-inset-bottom));
+  }
+  .notifications-panel{top:70px}
+}

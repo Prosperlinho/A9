@@ -16,6 +16,8 @@ import {
   Bell,
   Eye,
   EyeOff,
+  Home,
+  User,
   FileText,
   MapPin,
   Menu,
@@ -1530,6 +1532,12 @@ function AuthenticatedApp({
         <span>Kineo / local mobility</span>
         <span>Move freely. Arrive fully.</span>
       </footer>
+      <nav className="bottom-nav" aria-label="Primary">
+        <button type="button" className={page === "dashboard" ? "active" : ""} onClick={() => setPage("dashboard")}><Home size={21} /><span>Home</span></button>
+        {role === "student" && <button type="button" className={page === "booking" ? "active" : ""} onClick={() => setPage("booking")}><Bike size={21} /><span>Book</span></button>}
+        <button type="button" className={page === "help" ? "active" : ""} onClick={() => setPage("help")}><ShieldCheck size={21} /><span>Safety</span></button>
+        <button type="button" className={page === "settings" ? "active" : ""} onClick={() => setPage("settings")}><User size={21} /><span>Account</span></button>
+      </nav>
       {showVerificationPrompt && (
         <VerificationPrompt onVerify={openVerification} onLater={() => {
           localStorage.setItem(verificationPromptKey, "seen");
@@ -1781,6 +1789,17 @@ function StudentDashboard({
           <span>Profile</span>
         </button>
       </header>
+
+      <button className="where-to" type="button" onClick={onOpenBooking}>
+        <span className="where-to-icon"><Search size={20} /></span>
+        <span className="where-to-text"><strong>Where to?</strong><small>Book a bike ride around campus</small></span>
+        <ArrowRight size={20} />
+      </button>
+      <div className="quick-chips">
+        <button type="button" onClick={onOpenBooking}><Bike size={16} /> Book a ride</button>
+        <a href="#recent-rides"><Clock3 size={16} /> Recent rides</a>
+        <button type="button" onClick={onOpenSettings}><User size={16} /> Account</button>
+      </div>
 
       <section className="student-dashboard-hero">
         <div className="student-dashboard-hero-wallet">
