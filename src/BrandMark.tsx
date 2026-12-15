@@ -15,10 +15,10 @@ export function BrandMark({
       role="img"
       aria-label={
         wordmark
-          ? wordmark.toLowerCase().includes("a9")
+          ? wordmark.toLowerCase().includes("kineo")
             ? wordmark
-            : `A9 ${wordmark}`
-          : "A9"
+            : `Kineo ${wordmark}`
+          : "Kineo"
       }
     >
       <svg
@@ -42,7 +42,7 @@ export function BrandMark({
             letterSpacing: "-1.6px",
           }}
         >
-          A9
+          K
         </text>
       </svg>
       {wordmark ? (

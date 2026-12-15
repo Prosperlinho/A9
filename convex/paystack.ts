@@ -222,7 +222,7 @@ export const processEligiblePayout = internalAction({
       if (!recipientCode) throw new Error("Paystack did not return a transfer recipient");
       await paystackRequest("/transfer", {
         method: "POST",
-        body: JSON.stringify({ source: process.env.PAYSTACK_TRANSFER_SOURCE, amount: Math.round(payout.amount * 100), recipient: recipientCode, reason: `A9 rider payout ${payout.reference}`, reference: payout.reference }),
+        body: JSON.stringify({ source: process.env.PAYSTACK_TRANSFER_SOURCE, amount: Math.round(payout.amount * 100), recipient: recipientCode, reason: `Kineo rider payout ${payout.reference}`, reference: payout.reference }),
       });
       return { status: "processing" };
     } catch (error) {

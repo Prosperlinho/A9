@@ -337,7 +337,7 @@ class DashboardErrorBoundary extends Component<
   }
 
   componentDidCatch(error: Error, _info: ErrorInfo) {
-    console.error("A9 dashboard failed to render", error);
+    console.error("Kineo dashboard failed to render", error);
   }
 
   render() {
@@ -348,8 +348,8 @@ class DashboardErrorBoundary extends Component<
             <BrandMark tone="light" size={48} />
             <h1>We couldn&apos;t load your dashboard</h1>
             <p>
-              A9 could not display your account data. Check your connection and
-              try again. If this continues, contact A9 support.
+              Kineo could not display your account data. Check your connection and
+              try again. If this continues, contact Kineo support.
             </p>
             <button
               className="primary-button"
@@ -424,7 +424,7 @@ export default function App() {
     if (isAuthenticated) setError("");
   }, [isAuthenticated]);
 
-  if (isLoading) return <Loading text="Connecting to A9 securely..." />;
+  if (isLoading) return <Loading text="Connecting to Kineo securely..." />;
   if (!isAuthenticated)
     return (
       <Auth
@@ -475,7 +475,7 @@ function AccountLoader({ signOut }: { signOut: () => Promise<unknown> }) {
         }, 1000);
       }
     }).catch((error) => {
-        console.error("Failed to initialize the signed-in A9 profile", error);
+        console.error("Failed to initialize the signed-in Kineo profile", error);
         setProfileBootstrapFailed(true);
       });
     return () => {
@@ -499,11 +499,11 @@ function AccountLoader({ signOut }: { signOut: () => Promise<unknown> }) {
       <div className="app-shell">
         <div className="loading-screen">
           <BrandMark tone="light" size={48} />
-          <h1>We couldn&apos;t load your A9 account</h1>
+          <h1>We couldn&apos;t load your Kineo account</h1>
           <p>
-            Your sign-in is active, but A9 could not load a valid account
+            Your sign-in is active, but Kineo could not load a valid account
             profile. Check your connection and try again. If this continues,
-            sign out and contact A9 support.
+            sign out and contact Kineo support.
           </p>
           <button className="primary-button" type="button" onClick={() => window.location.reload()}>
             Try again
@@ -544,7 +544,7 @@ function Auth({
     <div className="auth-shell">
       <header className="landing-nav">
         <button className="landing-brand" onClick={() => setMode(null)}>
-          <BrandMark tone="dark" wordmark="A9 mobility" />
+          <BrandMark tone="dark" wordmark="Kineo" />
         </button>
         <div className="landing-nav-meta">
           <span>Abakaliki</span>
@@ -558,21 +558,21 @@ function Auth({
       <main className="landing-main">
         <section className="landing-copy">
           <div className="landing-kicker"><span className="landing-kicker-line" /> LOCAL MOBILITY / EBONYI</div>
-          <h1>Move through your day with <em>A9.</em></h1>
-          <p className="landing-lede">Book a reliable local ride or join the A9 rider network for convenient trips around Abakaliki and nearby areas.</p>
+          <h1>Move through your day with <em>Kineo.</em></h1>
+          <p className="landing-lede">Book a reliable local ride or join the Kineo rider network for convenient trips around Abakaliki and nearby areas.</p>
           <div className="landing-actions">
             <button className="landing-primary" onClick={() => openJoin()}>Get started <ArrowRight size={18} /></button>
             <button className="landing-secondary" onClick={() => openJoin("rider")}>Become a rider <Bike size={17} /></button>
           </div>
           <div className="landing-trust"><ShieldCheck size={17} /><span>Local rides, made simple</span><span className="landing-trust-rule" /><span>Serving Ebonyi State</span></div>
         </section>
-        <section className="landing-scene" aria-label="A9 local ride network preview">
+        <section className="landing-scene" aria-label="Kineo local ride network preview">
           <div className="landing-grid" />
           <div className="landing-glow landing-glow-one" /><div className="landing-glow landing-glow-two" />
           <div className="landing-route route-a"><span /><span /><span /></div>
           <div className="landing-route route-b"><span /><span /><span /></div>
           <div className="landing-campus-card"><span className="landing-card-label">LIVE RIDE NETWORK</span><strong>Move with confidence.</strong><span>One connected ride community.</span><div className="landing-card-stats"><span><b>01</b> pickup</span><span><b>02</b> drop-off</span><span><b>24/7</b> local</span></div></div>
-          <div className="landing-map-pin pin-campus"><MapPin size={16} /><span>A9 service area</span></div>
+          <div className="landing-map-pin pin-campus"><MapPin size={16} /><span>Kineo service area</span></div>
           <div className="landing-map-pin pin-city"><MapPin size={16} /><span>Abakaliki</span></div>
           <div className="landing-bike"><Bike size={112} strokeWidth={1.05} /><div className="landing-bike-ring" /></div>
           <div className="landing-coordinate">06°19'30"N<br />08°06'49"E</div>
@@ -654,12 +654,12 @@ function JoinA9({
       <div className="auth-form-brand">
         <BrandMark tone="dark" />
       </div>
-      <span className="eyebrow">Join A9</span>
-      <h2>Choose how you’ll use A9</h2>
+      <span className="eyebrow">Join Kineo</span>
+      <h2>Choose how you’ll use Kineo</h2>
       <p className="join-lede">
-        Choose how you want to use A9. Book rides as a customer or register as a rider.
+        Choose how you want to use Kineo. Book rides as a customer or register as a rider.
       </p>
-      <div className="role-cards" role="radiogroup" aria-label="Choose how you’ll use A9">
+      <div className="role-cards" role="radiogroup" aria-label="Choose how you’ll use Kineo">
         <button
           type="button"
           role="radio"
@@ -668,7 +668,7 @@ function JoinA9({
           onClick={() => onSelect("student")}
         >
           <span className="role-card-kicker">CUSTOMER</span>
-          <strong>Ride with A9</strong>
+          <strong>Ride with Kineo</strong>
           <span>
             Create an account to book local rides and keep your trips in one place.
           </span>
@@ -683,7 +683,7 @@ function JoinA9({
           <span className="role-card-kicker">RIDER</span>
           <strong>Register as a Rider</strong>
           <span>
-            Offer local trips through A9 and manage incoming ride requests.
+            Offer local trips through Kineo and manage incoming ride requests.
           </span>
         </button>
       </div>
@@ -745,7 +745,7 @@ function RegisterPath({
     const email = form.email.trim().toLowerCase();
     const phone = form.phone.replace(/[\s()-]/g, "");
     if (Object.values(form).some((value) => !value.trim())) {
-      setError("Complete every field to create your A9 account.");
+      setError("Complete every field to create your Kineo account.");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -832,7 +832,7 @@ function RegisterPath({
         <BrandMark tone="dark" />
       </div>
       <span className="eyebrow">Customer registration</span>
-      <h2>Create your A9 account</h2>
+      <h2>Create your Kineo account</h2>
       <p className="join-lede">
         Set up your account to book local rides and keep your trips in one place.
       </p>
@@ -986,9 +986,9 @@ function RiderRegistrationForm({
         <BrandMark tone="dark" />
       </div>
       <span className="eyebrow">Rider registration</span>
-      <h2>Become an A9 Rider</h2>
+      <h2>Become a Kineo Rider</h2>
       <p className="join-lede">
-        Share safe, reliable motorcycle trips with customers across the A9 service area. Your
+        Share safe, reliable motorcycle trips with customers across the Kineo service area. Your
         verification details are kept private and used only for platform review.
       </p>
       <div className="registration-section-heading">
@@ -1008,7 +1008,7 @@ function RiderRegistrationForm({
         {field("vehicle", "Motorcycle / bike brand or model", "e.g. Honda Ace 125")}
         {field("plateNumber", "Motorcycle plate number", "e.g. ABC-123-XY")}
       </div>
-      <p className="registration-privacy">You can complete identity verification after entering the A9 platform.</p>
+      <p className="registration-privacy">You can complete identity verification after entering the Kineo platform.</p>
       {error && <p className="form-error" role="alert">{error}</p>}
       <button className="primary-button full" type="submit" disabled={isSubmitting}>
         {isSubmitting ? "Creating rider account..." : "Create rider account"} <ArrowRight size={18} />
@@ -1072,7 +1072,7 @@ function SignInForm({
   const requestReset = async () => {
     setResetMessage("");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(resetEmail.trim())) {
-      setResetMessage("Enter the email address used for your A9 account.");
+      setResetMessage("Enter the email address used for your Kineo account.");
       return;
     }
     try {
@@ -1100,7 +1100,7 @@ function SignInForm({
         <BrandMark tone="dark" />
       </div>
       <span className="eyebrow">Welcome back</span>
-      <h2>Sign in to A9.</h2>
+      <h2>Sign in to Kineo.</h2>
       <label className="signin-field">
         <span>Email address</span>
         <input
@@ -1118,7 +1118,7 @@ function SignInForm({
             required
             minLength={8}
             type={showPassword ? "text" : "password"}
-            placeholder="Your A9 password"
+            placeholder="Your Kineo password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
@@ -1327,7 +1327,7 @@ function AuthenticatedApp({
     <div className="app-shell">
       <header className="topbar">
         <button className="brand" onClick={() => setPage("dashboard")}>
-          <BrandMark tone="light" wordmark="mobility" />
+          <BrandMark tone="light" wordmark="Kineo" />
         </button>
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
           <button
@@ -1376,7 +1376,7 @@ function AuthenticatedApp({
         </button>
         <button className="profile-button" onClick={() => setPage("settings")}>
           <span className="avatar">
-            {safeAccount.name?.slice(0, 2).toUpperCase() ?? "A9"}
+            {safeAccount.name?.slice(0, 2).toUpperCase() ?? "K"}
           </span>
           <span>{safeAccount.name ?? "User"}</span>
         </button>
@@ -1527,7 +1527,7 @@ function AuthenticatedApp({
       </main>
       <footer>
         <BrandMark tone="light" size={24} />
-        <span>A9 / local mobility</span>
+        <span>Kineo / local mobility</span>
         <span>Move freely. Arrive fully.</span>
       </footer>
       {showVerificationPrompt && (
@@ -1686,7 +1686,7 @@ function Dashboard({
               Move through Ebonyi <em>your way.</em>
             </h1>
             <p>
-              Welcome back, {account.name}. Your A9 dashboard is connected to live
+              Welcome back, {account.name}. Your Kineo dashboard is connected to live
               Convex data.
             </p>
             <button
@@ -1767,7 +1767,7 @@ function StudentDashboard({
   const ratedRideIds = new Set(ratings.map((rating) => String(rating.rideId)));
   const rideAwaitingRating = rides.find((ride) => ride.status === "completed" && !ratedRideIds.has(String(ride._id)));
   const firstName = account.name?.trim().split(/\s+/)[0] ?? "there";
-  const riderLookup = new Map(riders.map((rider) => [String(rider._id), rider.name ?? "A9 rider"]));
+  const riderLookup = new Map(riders.map((rider) => [String(rider._id), rider.name ?? "Kineo rider"]));
   const selectedRiderName = selectedRide?.riderId ? riderLookup.get(String(selectedRide.riderId)) ?? "Awaiting rider" : "Awaiting rider";
   return (
     <div className="student-dashboard">
@@ -1777,7 +1777,7 @@ function StudentDashboard({
           <h1>Good to see you, {firstName} 👋</h1>
         </div>
         <button className="student-profile-access" type="button" onClick={onOpenSettings}>
-          <span className="avatar">{account.name?.slice(0, 2).toUpperCase() ?? "A9"}</span>
+          <span className="avatar">{account.name?.slice(0, 2).toUpperCase() ?? "K"}</span>
           <span>Profile</span>
         </button>
       </header>
@@ -1789,7 +1789,7 @@ function StudentDashboard({
       </section>
 
       {activeRide?.status === "awaiting_confirmation" && <StudentCompletionCard ride={activeRide} onConfirm={onConfirmCompletion} onReport={onReportIssue} />}
-      {rideAwaitingRating && <StudentRatingCard ride={rideAwaitingRating} riderName={rideAwaitingRating.riderId ? riderLookup.get(String(rideAwaitingRating.riderId)) ?? "Your A9 rider" : "Your A9 rider"} onRate={onRateRide} />}
+      {rideAwaitingRating && <StudentRatingCard ride={rideAwaitingRating} riderName={rideAwaitingRating.riderId ? riderLookup.get(String(rideAwaitingRating.riderId)) ?? "Your Kineo rider" : "Your Kineo rider"} onRate={onRateRide} />}
 
       <div className="student-dashboard-columns">
         <section className="student-dashboard-section">
@@ -1909,21 +1909,21 @@ function StudentCompletionCard({ ride, onConfirm, onReport }: { ride: Ride; onCo
     <section className="student-completion-card">
       <span className="eyebrow"><CheckCircle2 size={14} /> Destination reached</span>
       <h2>Confirm Ride Completion</h2>
-      <p>Your rider marked this ride complete. Confirming releases {formatNaira(ride.agreedFare ?? ride.fare ?? 0)} from A9 held payment into rider earnings.</p>
+      <p>Your rider marked this ride complete. Confirming releases {formatNaira(ride.agreedFare ?? ride.fare ?? 0)} from Kineo held payment into rider earnings.</p>
       <div className="student-completion-details">
         <span>Destination<strong>{ride.destinationLabel ?? "Destination unavailable"}</strong></span>
         <span>Ride reference<strong>{String(ride._id).slice(-9)}</strong></span>
-        <span>Rider<strong>{ride.riderId ? "Assigned A9 rider" : "Rider unavailable"}</strong></span>
+        <span>Rider<strong>{ride.riderId ? "Assigned Kineo rider" : "Rider unavailable"}</strong></span>
       </div>
       {confirmationUnavailable && (
         <p className="settings-muted" role="status">
-          Confirmation is unavailable until the assigned rider and payment details are verified. Contact A9 support if this continues.
+          Confirmation is unavailable until the assigned rider and payment details are verified. Contact Kineo support if this continues.
         </p>
       )}
       {reporting ? (
         <div className="student-issue-form">
           <label htmlFor="ride-issue">Report an issue</label>
-          <textarea id="ride-issue" rows={3} value={reason} onChange={(event) => setReason(event.target.value)} placeholder="Tell A9 what happened" />
+          <textarea id="ride-issue" rows={3} value={reason} onChange={(event) => setReason(event.target.value)} placeholder="Tell Kineo what happened" />
           <div>
             <button className="secondary-button" type="button" onClick={() => setReporting(false)}>Cancel</button>
             <button className="admin-danger-button" type="button" onClick={() => onReport(ride._id, reason)} disabled={!reason.trim()}>Report Issue</button>
@@ -1971,7 +1971,7 @@ function StudentRatingCard({
       <div className="student-rating-copy">
         <span className="eyebrow">Ride complete · Your feedback</span>
         <h2 id="student-rating-title">How was your ride?</h2>
-        <p>Rate {riderName} to help keep A9 rides reliable.</p>
+        <p>Rate {riderName} to help keep Kineo rides reliable.</p>
       </div>
       <div className="student-rating-stars" role="group" aria-label="Rate this ride from 1 to 5 stars">
         {[1, 2, 3, 4, 5].map((value) => (
@@ -2004,7 +2004,7 @@ function StudentRatingCard({
       </label>
       {error && <p className="payment-error" role="alert">{error}</p>}
       {submitted ? (
-        <p className="student-rating-thanks" role="status">Thanks for rating your A9 ride.</p>
+        <p className="student-rating-thanks" role="status">Thanks for rating your Kineo ride.</p>
       ) : (
         <button className="primary-button student-rating-submit" type="button" onClick={() => void submit()} disabled={stars < 1 || busy}>
           {busy ? "Submitting..." : "Submit rating"}
@@ -2040,7 +2040,7 @@ function ActiveRideCard({ ride, onPay, onCancel, onTimeoutCancel }: { ride: Ride
       <div className="active-ride-top"><span className="ride-status-pill"><span />{rideStatusLabel(ride)}</span><strong>{ride.fare === undefined ? "Price negotiation" : formatNaira(ride.fare)}</strong></div>
       <div className="ride-route-line"><div><span>Pickup</span><strong>{ride.pickupLabel ?? "Pickup unavailable"}</strong></div><ArrowRight size={18} /><div><span>Destination</span><strong>{ride.destinationLabel ?? "Destination unavailable"}</strong></div></div>
       <div className="active-ride-meta">
-        <span>{isPendingRequest ? "No money is deducted until you accept the negotiated price." : ride.paymentStatus === "paid" ? `${formatNaira(ride.paymentAmount ?? ride.fare ?? 0)} held by A9 until the ride is completed.` : "Payment status pending"}</span>
+        <span>{isPendingRequest ? "No money is deducted until you accept the negotiated price." : ride.paymentStatus === "paid" ? `${formatNaira(ride.paymentAmount ?? ride.fare ?? 0)} held by Kineo until the ride is completed.` : "Payment status pending"}</span>
         <strong>{isPendingRequest ? ride.status === "negotiating" ? "Negotiation in progress" : "Waiting for Rider" : ride.paymentStatus === "paid" ? "Payment secured" : "Awaiting payment"}</strong>
       </div>
       {hasArrivalWindow && (
@@ -2083,7 +2083,7 @@ function RideDetailsModal({ ride, riderName, onClose }: { ride: Ride; riderName:
     : ride.paymentStage === "eligible_for_rider" || ride.paymentStage === "pending_payout" || ride.paymentStage === "paid_to_rider"
       ? "Settled to rider earnings"
       : ride.paymentStage === "paid_held" || ride.paymentStage === "awaiting_completion"
-        ? "Held by A9"
+        ? "Held by Kineo"
         : ["requested", "negotiating", "offer_made"].includes(ride.status) ? "Not charged yet" : "Pending";
   const statusText = rideStatusLabel(ride);
   return (
@@ -2236,7 +2236,7 @@ function StudentWalletCard({
     <section className="student-wallet-card" aria-label="Wallet">
       <div className="student-wallet-card-top">
         <div>
-          <span className="eyebrow"><WalletCards size={14} /> A9 wallet</span>
+          <span className="eyebrow"><WalletCards size={14} /> Kineo wallet</span>
           <strong className="student-wallet-balance">{formatNaira(wallet?.balance ?? 0)}</strong>
           <span className="student-wallet-label">Available balance</span>
         </div>
@@ -2265,7 +2265,7 @@ function StudentWalletCard({
       )}
       {withdrawalOpen && (
         <div className="student-wallet-funding withdrawal-panel">
-          <p>Withdrawals are recorded securely and remain pending until A9 payout infrastructure is configured. No funds are sent automatically.</p>
+          <p>Withdrawals are recorded securely and remain pending until Kineo payout infrastructure is configured. No funds are sent automatically.</p>
           <strong>Available: {formatNaira(wallet?.balance ?? 0)}</strong>
           <input type="number" min="1" max={wallet?.balance ?? undefined} placeholder="Withdrawal amount" value={withdrawalAmount} onChange={(event) => setWithdrawalAmount(event.target.value)} />
           <input type="text" placeholder="Bank name" value={bankName} onChange={(event) => setBankName(event.target.value)} />
@@ -2325,7 +2325,7 @@ function StudentWalletPage({
   return (
     <section className="student-wallet-page">
       <button className="text-button wallet-back" type="button" onClick={onBack}>Back to dashboard</button>
-      <div className="wallet-page-heading"><span className="eyebrow"><WalletCards size={14} /> A9 wallet</span><h2>Your wallet</h2><p>Manage your available balance and review your real wallet activity.</p></div>
+      <div className="wallet-page-heading"><span className="eyebrow"><WalletCards size={14} /> Kineo wallet</span><h2>Your wallet</h2><p>Manage your available balance and review your real wallet activity.</p></div>
       <div className="wallet-page-balance"><span className="eyebrow">Available balance</span><strong>{formatNaira(wallet?.balance ?? 0)}</strong><div className="student-wallet-funding-row"><input type="number" min="1" placeholder="Amount to add" value={amount} onChange={(event) => setAmount(event.target.value)} /><button className="wallet-action-primary" type="button" disabled={fundingState === "loading"} onClick={() => { setFundingState("loading"); setFundingMessage(""); void onFund(Number(amount)).then((result) => { setFundingId(result.fundingId); setFundingMessage("Checkout opened. Complete payment, then return to verify."); setAmount(""); }).catch((error) => setFundingMessage(error instanceof Error ? error.message : "Unable to initialize payment. Please try again.")).finally(() => setFundingState("idle")); }}>{fundingState === "loading" ? "Initializing payment..." : "Add Money"}</button></div>{fundingMessage && <small className={fundingMessage.includes("opened") ? "payment-success" : "payment-error"}>{fundingMessage}</small>}{fundingId && <button className="secondary-button" type="button" onClick={() => void onVerifyFunding(fundingId).then(() => setFundingMessage("Wallet funding verified. Refreshing balance...")).catch((error) => setFundingMessage(error instanceof Error ? error.message : "Payment is not verified yet."))}>Verify completed payment</button>}</div>
       <div className="wallet-page-transactions"><div className="student-wallet-activity-heading"><h3>All transactions</h3></div>{transactions.length === 0 ? <p className="student-wallet-empty">No wallet transactions yet.</p> : transactions.map((transaction) => <div className="student-wallet-transaction" key={transaction._id}><span className={transaction.amount < 0 ? "transaction-dot debit" : "transaction-dot"} /><span><strong>{transaction.description}</strong><small>{new Date(transaction.createdAt).toLocaleString()}{transaction.status ? ` · ${transaction.status[0].toUpperCase()}${transaction.status.slice(1)}` : ""}</small></span><strong className={transaction.type === "cancellation_fee" ? "transaction-amount fee" : transaction.amount < 0 ? "transaction-amount debit" : "transaction-amount"}>{transaction.type === "cancellation_fee" ? `${formatNaira(Math.abs(transaction.amount))} fee` : `${transaction.amount < 0 ? "-" : "+"}${formatNaira(Math.abs(transaction.amount))}`}</strong></div>)}</div>
     </section>
@@ -2521,7 +2521,7 @@ function StudentBookingPage({
                       const groupLocations = options.filter((location) => location.group === group.id);
                       if (groupLocations.length === 0) return null;
                       return <section className="school-location-group" key={group.id}><h4 className="school-location-group-title">{group.label}</h4>{groupLocations.map((location) => <button type="button" key={location.slug ?? location._id} className={selected?.slug === location.slug ? "selected" : ""} onClick={() => chooseLocation(kind, location)}><MapPin size={15} /><span>{location.name}</span></button>)}</section>;
-                    })}{options.length === 0 && <small>No matching A9 location.</small>}</div>
+                    })}{options.length === 0 && <small>No matching Kineo location.</small>}</div>
                     <div className="nationwide-location-form">
                       <strong>Or enter any Nigerian location</strong>
                       <input aria-label={`${kind} address or place`} value={customLocation.name} placeholder="Address or place name" onChange={(event) => setCustomField("name", event.target.value)} />
@@ -2645,7 +2645,7 @@ function RiderDashboard({
   return (
     <div className="rider-dashboard rider-dashboard--command">
       <header className="rider-command-header">
-        <div className="rider-command-identity"><span className="rider-command-avatar">{account.name?.slice(0, 2).toUpperCase() ?? "A9"}</span><div><span className="eyebrow">A9 Rider</span><h1>Good to see you, {account.name ?? "Rider"} <span className="rider-wave" aria-hidden="true">👋</span></h1><p><ShieldCheck size={13} /> {status === "approved" ? "Verified rider" : status === "under_review" ? "Verification under review" : status === "rejected" ? "Verification rejected" : "Verification required"} <span className="rider-header-dot" /> {isOnline ? "Ready for Pickup" : "Offline"}</p></div></div>
+        <div className="rider-command-identity"><span className="rider-command-avatar">{account.name?.slice(0, 2).toUpperCase() ?? "K"}</span><div><span className="eyebrow">Kineo Rider</span><h1>Good to see you, {account.name ?? "Rider"} <span className="rider-wave" aria-hidden="true">👋</span></h1><p><ShieldCheck size={13} /> {status === "approved" ? "Verified rider" : status === "under_review" ? "Verification under review" : status === "rejected" ? "Verification rejected" : "Verification required"} <span className="rider-header-dot" /> {isOnline ? "Ready for Pickup" : "Offline"}</p></div></div>
         <button className={isOnline ? "availability-control online" : "availability-control"} type="button" onClick={() => onToggleAvailability(!isOnline)}><span />{isOnline ? "Go Offline" : "Go Online"}</button>
       </header>
 
@@ -2653,13 +2653,13 @@ function RiderDashboard({
         <div className="verification-status-banner">
           <div>
             <strong>{status === "under_review" ? "Verification Submitted" : status === "rejected" ? "Verification Rejected" : "Not Verified"}</strong>
-            <p>{status === "under_review" ? "Your account is being reviewed and cannot accept rides yet." : status === "rejected" ? "Update your documents and resubmit to regain access." : "Complete verification to start accepting rides on A9."}</p>
+            <p>{status === "under_review" ? "Your account is being reviewed and cannot accept rides yet." : status === "rejected" ? "Update your documents and resubmit to regain access." : "Complete verification to start accepting rides on Kineo."}</p>
           </div>
           <button className="primary-button" type="button" onClick={onOpenVerification}>{status === "rejected" ? "Resubmit Verification" : "Verify Account"}</button>
         </div>
       )}
 
-      {historyEntries[0] && <div className="ride-payment-confirmed rider-settlement-notice"><strong>Latest ride settlement</strong><span>{formatNaira(historyEntries[0].riderEarnings)} credited to A9 earnings · {formatNigerianDateTime(historyEntries[0].completedAt)}</span></div>}
+      {historyEntries[0] && <div className="ride-payment-confirmed rider-settlement-notice"><strong>Latest ride settlement</strong><span>{formatNaira(historyEntries[0].riderEarnings)} credited to Kineo earnings · {formatNigerianDateTime(historyEntries[0].completedAt)}</span></div>}
 
       <section className={isOnline ? "rider-command-status online" : "rider-command-status"}><div><span className="eyebrow">Pickup status</span><strong>{isOnline ? "Ready for Pickup" : "Offline"}</strong><p>{isOnline ? "You are visible for new ride requests." : "Go online when you are ready to receive requests."}</p></div><div className="rider-status-aside"><div className="rider-rating-summary"><Star size={16} fill="currentColor" /><strong>{ratingSummary?.ratingCount ? ratingSummary.averageRating.toFixed(1) : "New"}</strong><span>{ratingSummary?.ratingCount ?? 0} ratings</span></div><button className="rider-status-action" type="button" onClick={() => onToggleAvailability(!isOnline)}>{isOnline ? "Go Offline" : "Go Online"} <ArrowRight size={17} /></button></div></section>
 
@@ -2670,7 +2670,7 @@ function RiderDashboard({
           <section className="rider-command-panel rider-recent-panel"><div className="rider-command-panel-heading"><div><span className="eyebrow">Trip history</span><h2>Recent rides</h2></div><span className="rider-view-label">{recentCompleted.length > 0 ? "Latest" : "Empty"}</span></div>{recentCompleted.length > 0 ? <div className="rider-recent-list">{recentCompleted.map((ride) => <div className="rider-recent-row" key={ride._id}><span className="rider-recent-icon"><Check size={15} /></span><span><strong>{ride.pickupLabel} <em>to</em> {ride.destinationLabel}</strong><small>{new Date(ride.requestedAt).toLocaleDateString()}</small></span>          <strong>{formatNaira(ride.agreedFare ?? ride.fare ?? 0)}</strong></div>)}</div> : <RiderEmptyState title="No completed rides yet" message="Your ride history will appear here after your first trip." />}</section>
         </main>
         <aside className="rider-command-side">
-          <section className="rider-command-panel rider-confidence-panel"><span className="rider-safety-icon"><ShieldCheck size={18} /></span><div><strong>Drive with confidence</strong><p>Your rider account is verified for the A9 network.</p></div></section>
+          <section className="rider-command-panel rider-confidence-panel"><span className="rider-safety-icon"><ShieldCheck size={18} /></span><div><strong>Drive with confidence</strong><p>Your rider account is verified for the Kineo network.</p></div></section>
           <section className="rider-command-panel rider-finance-panel"><div className="rider-command-panel-heading"><div><span className="eyebrow">Performance</span><h2>Financial overview</h2></div><span className="rider-earnings-mark">₦</span></div><div className="rider-hero-earning">{formatNaira(todayEarnings)}<small>today</small></div><div className="rider-earnings-periods"><div><span>Total earnings</span><strong>{formatNaira(totalEarnings)}</strong></div><div><span>Available for payout</span><strong>{formatNaira(availableForPayout)}</strong></div><div><span>Pending earnings</span><strong>{formatNaira(pendingEarnings)}</strong></div><div><span>Paid out</span><strong>{formatNaira(paidOut)}</strong></div></div><RiderPayoutRequestCard available={availableForPayout} eligibleEarnings={historyEntries.filter((entry: any) => entry.status === "eligible")} onRequestPayout={onRequestPayout} account={account} /><div className="rider-finance-groups"><div className="rider-finance-group"><div className="rider-finance-header"><span className="eyebrow">Ledger</span><h3>Earnings history</h3></div>{historyEntries.length ? <div className="rider-history-list">{visibleEarnings.map((entry: any) => <div className="rider-earning-row" key={entry._id}><div><strong>Ride {String(entry.rideId).slice(-7)}</strong><small>{new Date(entry.completedAt).toLocaleDateString()} · Fare ₦{entry.grossFare.toLocaleString()} · Fee ₦{entry.platformFee.toLocaleString()}</small></div><span><strong>₦{entry.riderEarnings.toLocaleString()}</strong><small>{entry.status === "eligible" ? "Eligible" : entry.status[0].toUpperCase() + entry.status.slice(1)}</small></span></div>)}</div> : <p className="settings-muted">Completed paid rides will appear here.</p>}{historyEntries.length > 5 && <button className="rider-see-more" type="button" onClick={() => setExpandEarnings((value) => !value)}>{expandEarnings ? "Show less" : "See more"}</button>}</div><div className="rider-finance-group"><div className="rider-finance-header"><span className="eyebrow">Payout</span><h3>Payout history</h3></div>{payoutEntries.length ? <div className="rider-history-list">{visiblePayouts.map((entry: any) => <div className="rider-earning-row" key={entry._id}><div><strong>{formatNaira(entry.amount)}</strong><small>{new Date(entry.requestedAt ?? entry.createdAt).toLocaleDateString()}</small></div><span><strong>{entry.status}</strong><small>{entry.reference.slice(-8)}</small></span></div>)}</div> : <p className="settings-muted">No payout requests yet.</p>}{payoutEntries.length > 5 && <button className="rider-see-more" type="button" onClick={() => setExpandPayouts((value) => !value)}>{expandPayouts ? "Show less" : "See more"}</button>}</div></div><div className="rider-compact-stats"><div><strong>{earnings?.completedRides ?? 0}</strong><span>Completed rides</span></div><div><strong>{formatNaira(earnings?.week ?? 0)}</strong><span>This week</span></div><div><strong>{formatNaira(earnings?.month ?? 0)}</strong><span>This month</span></div><div><strong>NGN</strong><span>Currency</span></div></div></section>
         </aside>
       </div>
@@ -2746,7 +2746,7 @@ function RiderActiveRide({ ride, onStatus }: { ride: Ride; onStatus: (id: Id<"ri
     ride.paymentStage === "pending_payout" ||
     ride.paymentStage === "paid_to_rider";
   const paymentBlocked = nextStatus !== null && !paymentConfirmed;
-  return <div className="rider-active-card"><div className="rider-request-top"><span className="ride-status-pill"><span />{rideStatusLabel(ride)}</span><strong>{formatNaira(ride.agreedFare ?? ride.fare ?? 0)}</strong></div><div className="rider-active-route"><div><small>Customer</small><strong>{ride.studentName ?? "Customer"}</strong></div><ArrowRight size={18} /><div><small>Destination</small><strong>{ride.destinationLabel ?? "Destination unavailable"}</strong></div></div><div className={paymentConfirmed ? "ride-payment-confirmed" : "ride-payment-required"}><strong>{paymentConfirmed ? "Payment Confirmed" : "Payment Required"}</strong><span>{paymentConfirmed ? `${formatNaira(ride.paymentAmount ?? ride.agreedFare ?? ride.fare ?? 0)} secured by A9` : "Customer payment has not been confirmed."}</span></div><div className="rider-active-footer"><span>{ride.status === "awaiting_confirmation" ? "Waiting for Customer Confirmation" : paymentBlocked ? "Payment must be confirmed before the ride can proceed" : "Payment secured · Ready for trip"}</span>{nextStatus && <button className="primary-button" type="button" onClick={() => onStatus(ride._id, nextStatus)} disabled={paymentBlocked}>{paymentBlocked ? "Payment required" : <>{nextLabel} <ArrowRight size={16} /></>}</button>}</div></div>;
+  return <div className="rider-active-card"><div className="rider-request-top"><span className="ride-status-pill"><span />{rideStatusLabel(ride)}</span><strong>{formatNaira(ride.agreedFare ?? ride.fare ?? 0)}</strong></div><div className="rider-active-route"><div><small>Customer</small><strong>{ride.studentName ?? "Customer"}</strong></div><ArrowRight size={18} /><div><small>Destination</small><strong>{ride.destinationLabel ?? "Destination unavailable"}</strong></div></div><div className={paymentConfirmed ? "ride-payment-confirmed" : "ride-payment-required"}><strong>{paymentConfirmed ? "Payment Confirmed" : "Payment Required"}</strong><span>{paymentConfirmed ? `${formatNaira(ride.paymentAmount ?? ride.agreedFare ?? ride.fare ?? 0)} secured by Kineo` : "Customer payment has not been confirmed."}</span></div><div className="rider-active-footer"><span>{ride.status === "awaiting_confirmation" ? "Waiting for Customer Confirmation" : paymentBlocked ? "Payment must be confirmed before the ride can proceed" : "Payment secured · Ready for trip"}</span>{nextStatus && <button className="primary-button" type="button" onClick={() => onStatus(ride._id, nextStatus)} disabled={paymentBlocked}>{paymentBlocked ? "Payment required" : <>{nextLabel} <ArrowRight size={16} /></>}</button>}</div></div>;
 }
 
 function RiderPayoutRequestCard({ available, eligibleEarnings, onRequestPayout, account }: { available: number; eligibleEarnings: Array<{ _id: Id<"riderEarnings">; rideId: Id<"rides">; riderEarnings: number }>; onRequestPayout: (earningsId: Id<"riderEarnings">) => Promise<{ payoutId: Id<"payouts">; amount: number; bankName: string; accountNumber: string; accountName: string }>; account: any; }) {
@@ -2800,7 +2800,7 @@ function VerificationPrompt({ onVerify, onLater }: { onVerify: () => void; onLat
       <div className="verification-modal">
         <span className="eyebrow"><ShieldCheck size={14} /> Rider verification</span>
         <h3>Verify Your Account</h3>
-        <p>Complete your verification to start accepting rides on A9.</p>
+        <p>Complete your verification to start accepting rides on Kineo.</p>
         <div className="verification-modal-actions">
           <button className="primary-button" type="button" onClick={onVerify}>Verify Account</button>
           <button className="secondary-button" type="button" onClick={onLater}>I&apos;ll Do This Later</button>
@@ -3010,7 +3010,7 @@ function VerificationPage({
         </div>
 
         <div className="verification-footer">
-          <span className="verification-help">Your identity information is stored privately and is only reviewed by A9 staff.</span>
+          <span className="verification-help">Your identity information is stored privately and is only reviewed by Kineo staff.</span>
           {status === "approved" ? null : (
             <button className="primary-button" type="submit" disabled={isDisabled || isSubmitting || isUploading}>
               {isSubmitting ? "Submitting..." : hasRejected ? "Resubmit Verification" : status === "under_review" ? "Under Review" : "Submit Verification"}
@@ -3120,7 +3120,7 @@ function Settings({
 
   return (
     <section className="settings-page">
-      <div className="settings-heading"><div><span className="eyebrow">A9 account</span><h1>Profile & settings</h1><p>Keep your account details current and your access secure.</p></div><div className="settings-profile-summary"><span className="settings-avatar">{account.name?.slice(0, 2).toUpperCase() ?? "A9"}</span><div><strong>{account.name}</strong><span>{isStudent ? "Customer account" : "Rider account"}</span></div></div></div>
+      <div className="settings-heading"><div><span className="eyebrow">Kineo account</span><h1>Profile & settings</h1><p>Keep your account details current and your access secure.</p></div><div className="settings-profile-summary"><span className="settings-avatar">{account.name?.slice(0, 2).toUpperCase() ?? "K"}</span><div><strong>{account.name}</strong><span>{isStudent ? "Customer account" : "Rider account"}</span></div></div></div>
       <div className="settings-layout">
         <div className="settings-main-column">
           <section className="settings-card settings-profile-card">
@@ -3139,11 +3139,11 @@ function Settings({
 
           <section className="settings-card">
             <div className="settings-card-heading"><div><span className="eyebrow">Security</span><h2>Change password</h2></div><ShieldCheck size={20} className="settings-security-icon" /></div>
-            <div className="settings-form-stack"><label><span>Current password</span><input type="password" placeholder="Enter current password" value={current} onChange={(event) => setCurrent(event.target.value)} /></label><label><span>New password</span><input type="password" placeholder="8+ characters, uppercase, lowercase, number" value={next} onChange={(event) => setNext(event.target.value)} /></label><label><span>Confirm new password</span><input type="password" placeholder="Re-enter new password" value={confirmNext} onChange={(event) => setConfirmNext(event.target.value)} /></label></div><div className="settings-card-footer"><span className="settings-muted">Passwords are handled by secure A9 authentication.</span><button className="primary-button" type="button" onClick={() => void handleChangePassword()} disabled={isChangingPassword}>{isChangingPassword ? "Updating..." : "Change password"}</button></div>
+            <div className="settings-form-stack"><label><span>Current password</span><input type="password" placeholder="Enter current password" value={current} onChange={(event) => setCurrent(event.target.value)} /></label><label><span>New password</span><input type="password" placeholder="8+ characters, uppercase, lowercase, number" value={next} onChange={(event) => setNext(event.target.value)} /></label><label><span>Confirm new password</span><input type="password" placeholder="Re-enter new password" value={confirmNext} onChange={(event) => setConfirmNext(event.target.value)} /></label></div><div className="settings-card-footer"><span className="settings-muted">Passwords are handled by secure Kineo authentication.</span><button className="primary-button" type="button" onClick={() => void handleChangePassword()} disabled={isChangingPassword}>{isChangingPassword ? "Updating..." : "Change password"}</button></div>
           </section>
         </div>
         <aside className="settings-side-column">
-          <section className="settings-card settings-account-card"><span className="eyebrow">Account</span><div className="settings-account-row"><span>Role</span><strong>{isStudent ? "Customer" : "Rider"}</strong></div><div className="settings-account-row"><span>Email</span><strong>{account.email}</strong></div><div className="settings-account-row"><span>Access</span><strong>Verified A9 account</strong></div></section>
+          <section className="settings-card settings-account-card"><span className="eyebrow">Account</span><div className="settings-account-row"><span>Role</span><strong>{isStudent ? "Customer" : "Rider"}</strong></div><div className="settings-account-row"><span>Email</span><strong>{account.email}</strong></div><div className="settings-account-row"><span>Access</span><strong>Verified Kineo account</strong></div></section>
           {!isStudent && (
             <section className="settings-card">
               <div className="settings-card-heading"><div><span className="eyebrow">Payout account</span><h2>Bank details</h2></div></div>
@@ -3156,7 +3156,7 @@ function Settings({
             </section>
           )}
           <section className="settings-card"><div className="settings-card-heading"><div><span className="eyebrow">Preferences</span><h2>Access & privacy</h2></div></div><div className="settings-preference"><span className="settings-preference-icon"><MapPin size={17} /></span><div><strong>Location access</strong><small>{locationAccess}</small></div></div><p className="settings-muted">Location is requested only when you choose Current Location while booking a ride.</p></section>
-          <button className="settings-signout" type="button" onClick={signOut}>Sign out of A9 <ArrowRight size={16} /></button>
+          <button className="settings-signout" type="button" onClick={signOut}>Sign out of Kineo <ArrowRight size={16} /></button>
         </aside>
       </div>
       {message && <p className={message.includes("successfully") || message.includes("securely") ? "settings-feedback success" : "settings-feedback"} role="status">{message}</p>}
@@ -3263,8 +3263,8 @@ function AdminDashboard({ account }: { account: any }) {
   return (
     <section className="admin-page">
       <header className="admin-page-header">
-        <div><span className="eyebrow"><ShieldCheck size={14} /> A9 operations</span><h1>Rider verification</h1><p>Review rider identity submissions and manage access to ride requests.</p></div>
-        <span className="admin-profile-chip"><span className="avatar">{account.name?.slice(0, 2).toUpperCase() ?? "A9"}</span>{account.name ?? "Administrator"}</span>
+        <div><span className="eyebrow"><ShieldCheck size={14} /> Kineo operations</span><h1>Rider verification</h1><p>Review rider identity submissions and manage access to ride requests.</p></div>
+        <span className="admin-profile-chip"><span className="avatar">{account.name?.slice(0, 2).toUpperCase() ?? "K"}</span>{account.name ?? "Administrator"}</span>
       </header>
       {selectedId && verificationHistory.length > 0 && <section className="admin-verification-card admin-earnings-card"><div className="admin-section-heading"><div><span className="eyebrow">Audit trail</span><h2>Verification history</h2></div></div><div className="admin-earnings-list">{verificationHistory.map((event: any) => <div className="admin-earnings-row" key={`${event.action}-${event.createdAt}`}><div><strong>{event.action.replaceAll("_", " ")}</strong><span>{event.status} · {new Date(event.createdAt).toLocaleString()}</span></div>{event.reason && <div><span>Reason</span><strong>{event.reason}</strong></div>}</div>)}</div></section>}
       <div className="admin-summary-grid">
@@ -3281,14 +3281,14 @@ function AdminDashboard({ account }: { account: any }) {
       {activeTab === "verification" && <section className="admin-verification-card admin-location-config"><div className="admin-section-heading"><div><span className="eyebrow">Optional map data</span><h2>School stop coordinates</h2><p>Coordinates may support future map features. Ride requests and price negotiations do not require them.</p></div><span className="admin-live-label"><span /> {schoolLocations.filter((location) => location.latitude !== undefined && location.longitude !== undefined).length}/{schoolLocations.length} configured</span></div><div className="admin-location-coordinate-form"><label>School stop<select value={coordinateLocationId} onChange={(event) => setCoordinateLocationId(event.target.value as Id<"locations"> | "")}><option value="">Select a stop</option>{schoolLocations.map((location) => <option key={location._id} value={location._id}>{location.groupLabel} · {location.name}</option>)}</select></label><label>Latitude<input type="number" step="any" min="-90" max="90" value={latitude} onChange={(event) => setLatitude(event.target.value)} placeholder="Verified latitude" /></label><label>Longitude<input type="number" step="any" min="-180" max="180" value={longitude} onChange={(event) => setLongitude(event.target.value)} placeholder="Verified longitude" /></label><button className="primary-button" type="button" onClick={() => void saveLocationCoordinates()} disabled={!coordinateLocation || savingCoordinates}>{savingCoordinates ? "Saving..." : "Save coordinates"}</button></div>{coordinateMessage && <p className="admin-location-feedback" role="status">{coordinateMessage}</p>}</section>}
       {activeTab === "verification" && (
         <>
-          <section className="admin-verification-card"><div className="admin-section-heading"><div><span className="eyebrow">Rider verification</span><h2>Verification queue</h2></div><span className="admin-live-label"><span /> Live database</span></div><div className="admin-toolbar"><div className="admin-filters">{(["all", "under_review", "approved", "rejected", "not_verified"] as const).map((value) => <button key={value} className={filter === value ? "admin-filter active" : "admin-filter"} type="button" onClick={() => setFilter(value)}>{value === "all" ? "All" : statusLabel(value)}</button>)}</div><input className="admin-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search name, phone or email" aria-label="Search riders" /></div><div className="admin-rider-list">{visibleRiders.length === 0 ? <div className="admin-empty"><ShieldCheck size={22} /><strong>No riders match this view</strong><span>New submissions will appear here automatically.</span></div> : visibleRiders.map((rider) => { const status = (rider.verificationStatus ?? "not_verified") as VerificationStatus; return <div className="admin-rider-row" key={rider._id}><span className="admin-rider-avatar">{rider.name?.slice(0, 2).toUpperCase() ?? "A9"}</span><div className="admin-rider-identity"><strong>{rider.name ?? "Unnamed rider"}</strong><span>{rider.phone ?? "No phone"} · {rider.email ?? "No email"}</span></div><span className="admin-rider-rating">{rider.ratingCount ? `★ ${rider.averageRating.toFixed(1)} · ${rider.ratingCount}` : "No ratings yet"}</span><span className={`verification-badge verification-badge--${status === "approved" ? "success" : status === "rejected" ? "danger" : status === "under_review" ? "warning" : "neutral"}`}>{statusLabel(status)}</span><span className="admin-submitted-date">{rider.verificationSubmittedAt ? new Date(rider.verificationSubmittedAt).toLocaleDateString() : "—"}</span><button className="secondary-button admin-review-button" type="button" onClick={() => { setSelectedId(rider._id); setMessage(""); }}>Review <ArrowRight size={15} /></button></div>; })}</div></section>
+          <section className="admin-verification-card"><div className="admin-section-heading"><div><span className="eyebrow">Rider verification</span><h2>Verification queue</h2></div><span className="admin-live-label"><span /> Live database</span></div><div className="admin-toolbar"><div className="admin-filters">{(["all", "under_review", "approved", "rejected", "not_verified"] as const).map((value) => <button key={value} className={filter === value ? "admin-filter active" : "admin-filter"} type="button" onClick={() => setFilter(value)}>{value === "all" ? "All" : statusLabel(value)}</button>)}</div><input className="admin-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search name, phone or email" aria-label="Search riders" /></div><div className="admin-rider-list">{visibleRiders.length === 0 ? <div className="admin-empty"><ShieldCheck size={22} /><strong>No riders match this view</strong><span>New submissions will appear here automatically.</span></div> : visibleRiders.map((rider) => { const status = (rider.verificationStatus ?? "not_verified") as VerificationStatus; return <div className="admin-rider-row" key={rider._id}><span className="admin-rider-avatar">{rider.name?.slice(0, 2).toUpperCase() ?? "K"}</span><div className="admin-rider-identity"><strong>{rider.name ?? "Unnamed rider"}</strong><span>{rider.phone ?? "No phone"} · {rider.email ?? "No email"}</span></div><span className="admin-rider-rating">{rider.ratingCount ? `★ ${rider.averageRating.toFixed(1)} · ${rider.ratingCount}` : "No ratings yet"}</span><span className={`verification-badge verification-badge--${status === "approved" ? "success" : status === "rejected" ? "danger" : status === "under_review" ? "warning" : "neutral"}`}>{statusLabel(status)}</span><span className="admin-submitted-date">{rider.verificationSubmittedAt ? new Date(rider.verificationSubmittedAt).toLocaleDateString() : "—"}</span><button className="secondary-button admin-review-button" type="button" onClick={() => { setSelectedId(rider._id); setMessage(""); }}>Review <ArrowRight size={15} /></button></div>; })}</div></section>
           <section className="admin-verification-card admin-earnings-card"><div className="admin-section-heading"><div><span className="eyebrow">Ledger visibility</span><h2>Rider earnings</h2></div><span className="admin-live-label"><span /> Live rider balances</span></div>{adminEarnings.length === 0 ? <div className="admin-empty"><strong>No completed ride earnings yet</strong><span>Eligible earnings appear after a paid ride is completed.</span></div> : <div className="admin-earnings-list">{adminEarnings.map((entry: any) => <div className="admin-earnings-row" key={entry.riderId}><div><strong>{entry.riderName ?? "Unnamed rider"}</strong><span>{entry.completedRides} completed ride{entry.completedRides === 1 ? "" : "s"}</span></div><div><span>Total eligible</span><strong>₦{entry.totalEligible.toLocaleString()}</strong></div><div><span>Pending</span><strong>₦{entry.pending.toLocaleString()}</strong></div><div><span>Paid</span><strong>₦{entry.paid.toLocaleString()}</strong></div></div>)}</div>}</section>
           <section className="admin-verification-card admin-earnings-card"><div className="admin-section-heading"><div><span className="eyebrow">Ride audit</span><h2>Completion review</h2></div><span className="admin-live-label"><span /> Confirmation required</span></div>{completionRides.length === 0 ? <div className="admin-empty"><strong>No completion events yet</strong><span>Awaiting, completed, and disputed rides will appear here.</span></div> : <div className="admin-earnings-list">{completionRides.map((ride: any) => <div className="admin-earnings-row" key={ride._id}><div><strong>{ride.studentName ?? "Customer"} → {ride.riderName ?? "Unassigned"}</strong><span>{ride.destinationLabel ?? "Destination unavailable"}</span></div><div><span>Fare</span><strong>{formatNaira(ride.fare)}</strong></div><div><span>Status</span><strong>{ride.status === "awaiting_confirmation" ? "Awaiting confirmation" : ride.status[0].toUpperCase() + ride.status.slice(1)}</strong></div><div><span>Confirmed by</span><strong>{ride.confirmedByName ?? "—"}</strong></div><div><span>Issue / time</span><strong>{ride.disputeReason ?? (ride.completionConfirmedAt ? new Date(ride.completionConfirmedAt).toLocaleString() : "—")}</strong></div></div>)}</div>}</section>
         </>
       )}
       {activeTab === "payments" && (
         <>
-          <section className="admin-verification-card admin-payment-pool"><div className="admin-section-heading"><div><span className="eyebrow">A9 escrow ledger</span><h2>Payment Pool</h2></div><span className="admin-live-label"><span /> Live NGN balance</span></div><div className="admin-summary-grid admin-pool-grid"><AdminMetric label="Total payment pool" value={formatNaira(paymentPool?.total ?? 0)} tone="total" /><AdminMetric label="Held for active rides" value={formatNaira(paymentPool?.held ?? 0)} tone="pending" /><AdminMetric label="Rider earnings" value={formatNaira(paymentPool?.eligible ?? 0)} tone="approved" /><AdminMetric label="Pending payouts" value={formatNaira(paymentPool?.pendingPayout ?? 0)} tone="pending" /><AdminMetric label="Paid to riders" value={formatNaira(paymentPool?.paid ?? 0)} tone="approved" /><AdminMetric label="Refunded" value={formatNaira(paymentPool?.refunded ?? 0)} tone="rejected" /><AdminMetric label="Disputed" value={formatNaira(paymentPool?.disputed ?? 0)} tone="rejected" /></div>{paymentPool?.records.length ? <div className="admin-earnings-list">{paymentPool.records.slice(0, 30).map((record: any) => <div className="admin-earnings-row" key={String(record.paymentId)}><div><strong>Ride {String(record.rideId).slice(-8)}</strong><span>{record.studentName ?? "Customer"} → {record.riderName ?? "Unassigned"}</span></div><div><span>Amount</span><strong>{formatNaira(record.amount)}</strong></div><div><span>Payment</span><strong>{record.paymentStage.replaceAll("_", " ")}</strong></div><div><span>Ride / payout</span><strong>{record.rideStatus} / {record.payoutStatus}</strong></div></div>)}</div> : <div className="admin-empty"><strong>No ride-payment records yet</strong><span>Paid ride funds will appear here as held escrow records.</span></div>}</section>
+          <section className="admin-verification-card admin-payment-pool"><div className="admin-section-heading"><div><span className="eyebrow">Kineo escrow ledger</span><h2>Payment Pool</h2></div><span className="admin-live-label"><span /> Live NGN balance</span></div><div className="admin-summary-grid admin-pool-grid"><AdminMetric label="Total payment pool" value={formatNaira(paymentPool?.total ?? 0)} tone="total" /><AdminMetric label="Held for active rides" value={formatNaira(paymentPool?.held ?? 0)} tone="pending" /><AdminMetric label="Rider earnings" value={formatNaira(paymentPool?.eligible ?? 0)} tone="approved" /><AdminMetric label="Pending payouts" value={formatNaira(paymentPool?.pendingPayout ?? 0)} tone="pending" /><AdminMetric label="Paid to riders" value={formatNaira(paymentPool?.paid ?? 0)} tone="approved" /><AdminMetric label="Refunded" value={formatNaira(paymentPool?.refunded ?? 0)} tone="rejected" /><AdminMetric label="Disputed" value={formatNaira(paymentPool?.disputed ?? 0)} tone="rejected" /></div>{paymentPool?.records.length ? <div className="admin-earnings-list">{paymentPool.records.slice(0, 30).map((record: any) => <div className="admin-earnings-row" key={String(record.paymentId)}><div><strong>Ride {String(record.rideId).slice(-8)}</strong><span>{record.studentName ?? "Customer"} → {record.riderName ?? "Unassigned"}</span></div><div><span>Amount</span><strong>{formatNaira(record.amount)}</strong></div><div><span>Payment</span><strong>{record.paymentStage.replaceAll("_", " ")}</strong></div><div><span>Ride / payout</span><strong>{record.rideStatus} / {record.payoutStatus}</strong></div></div>)}</div> : <div className="admin-empty"><strong>No ride-payment records yet</strong><span>Paid ride funds will appear here as held escrow records.</span></div>}</section>
           <section className="admin-verification-card admin-earnings-card"><div className="admin-section-heading"><div><span className="eyebrow">Payments & payouts</span><h2>Payout requests</h2></div><span className="admin-live-label"><span /> Review queue</span></div>{payoutRequests.length === 0 ? <div className="admin-empty"><strong>No payout requests</strong><span>Rider payout submissions will appear here.</span></div> : <div className="admin-earnings-list">{payoutRequests.map((request: any) => <div className="admin-earnings-row" key={request._id}><div><strong>{request.riderName ?? "Rider"}</strong><span>{request.bankName ?? "Bank not set"} · {request.accountNumber ? `****${String(request.accountNumber).slice(-4)}` : "—"}</span></div><div><span>Amount</span><strong>{formatNaira(request.amount)}</strong></div><div><span>Status</span><strong>{request.status}</strong></div><div><button className="secondary-button" type="button" onClick={() => setPayoutId(request._id)}>Review</button></div></div>)}</div>}</section>
           <section className="admin-verification-card admin-earnings-card"><div className="admin-section-heading"><div><span className="eyebrow">Payout history</span><h2>Recent payout activity</h2></div><span className="admin-live-label"><span /> Ledger</span></div>{payoutRequests.length === 0 ? <div className="admin-empty"><strong>No payout history</strong><span>Approved, rejected, and paid requests will appear here.</span></div> : <div className="admin-earnings-list">{payoutRequests.slice(0, 12).map((request: any) => <div className="admin-earnings-row" key={`history-${request._id}`}><div><strong>{request.riderName ?? "Rider"}</strong><span>{new Date(request.requestedAt ?? request.createdAt).toLocaleDateString()}</span></div><div><span>Amount</span><strong>{formatNaira(request.amount)}</strong></div><div><span>Status</span><strong>{request.status}</strong></div><div><span>Ref</span><strong>{request.reference.slice(-8)}</strong></div></div>)}</div>}</section>
           <section className="admin-verification-card admin-earnings-card"><div className="admin-section-heading"><div><span className="eyebrow">Money ledger</span><h2>Financial activity</h2></div><span className="admin-live-label"><span /> NGN records</span></div>{financialRecords.length === 0 ? <div className="admin-empty"><strong>No financial records yet</strong><span>Funding, ride payments, withdrawals, and earnings will appear here.</span></div> : <div className="admin-earnings-list">{financialRecords.slice(0, 30).map((record: any) => <div className="admin-earnings-row" key={`${record.kind}-${record.reference}`}><div><strong>{record.kind.replace("_", " ")}</strong><span>{record.userName ?? "Account unavailable"} · {new Date(record.createdAt).toLocaleDateString()}</span></div><div><span>Amount</span><strong>{formatNaira(record.amount)}</strong></div><div><span>Reference</span><strong>{record.reference.slice(-18)}</strong></div><div><span>Status</span><strong>{record.status[0].toUpperCase() + record.status.slice(1)}</strong></div></div>)}</div>}</section>
@@ -3300,7 +3300,7 @@ function AdminDashboard({ account }: { account: any }) {
         <div className="admin-rider-list">
           {visibleRiders.length === 0 ? <div className="admin-empty"><ShieldCheck size={22} /><strong>No riders match this view</strong><span>New submissions will appear here automatically.</span></div> : visibleRiders.map((rider) => {
             const status = (rider.verificationStatus ?? "not_verified") as VerificationStatus;
-            return <div className="admin-rider-row" key={rider._id}><span className="admin-rider-avatar">{rider.name?.slice(0, 2).toUpperCase() ?? "A9"}</span><div className="admin-rider-identity"><strong>{rider.name ?? "Unnamed rider"}</strong><span>{rider.phone ?? "No phone"} · {rider.email ?? "No email"}</span></div><span className={`verification-badge verification-badge--${status === "approved" ? "success" : status === "rejected" ? "danger" : status === "under_review" ? "warning" : "neutral"}`}>{statusLabel(status)}</span><span className="admin-submitted-date">{rider.verificationSubmittedAt ? new Date(rider.verificationSubmittedAt).toLocaleDateString() : "—"}</span><button className="secondary-button admin-review-button" type="button" onClick={() => { setSelectedId(rider._id); setMessage(""); }}>Review <ArrowRight size={15} /></button></div>;
+            return <div className="admin-rider-row" key={rider._id}><span className="admin-rider-avatar">{rider.name?.slice(0, 2).toUpperCase() ?? "K"}</span><div className="admin-rider-identity"><strong>{rider.name ?? "Unnamed rider"}</strong><span>{rider.phone ?? "No phone"} · {rider.email ?? "No email"}</span></div><span className={`verification-badge verification-badge--${status === "approved" ? "success" : status === "rejected" ? "danger" : status === "under_review" ? "warning" : "neutral"}`}>{statusLabel(status)}</span><span className="admin-submitted-date">{rider.verificationSubmittedAt ? new Date(rider.verificationSubmittedAt).toLocaleDateString() : "—"}</span><button className="secondary-button admin-review-button" type="button" onClick={() => { setSelectedId(rider._id); setMessage(""); }}>Review <ArrowRight size={15} /></button></div>;
           })}
         </div>
       </section>
@@ -3310,7 +3310,7 @@ function AdminDashboard({ account }: { account: any }) {
       <section className="admin-verification-card admin-earnings-card"><div className="admin-section-heading"><div><span className="eyebrow">Money ledger</span><h2>Financial activity</h2></div><span className="admin-live-label"><span /> NGN records</span></div>{financialRecords.length === 0 ? <div className="admin-empty"><strong>No financial records yet</strong><span>Funding, ride payments, withdrawals, and earnings will appear here.</span></div> : <div className="admin-earnings-list">{financialRecords.slice(0, 30).map((record: any) => <div className="admin-earnings-row" key={`${record.kind}-${record.reference}`}><div><strong>{record.kind.replace("_", " ")}</strong><span>{record.userName ?? "Account unavailable"} · {new Date(record.createdAt).toLocaleDateString()}</span></div><div><span>Amount</span><strong>{formatNaira(record.amount)}</strong></div><div><span>Reference</span><strong>{record.reference.slice(-18)}</strong></div><div><span>Status</span><strong>{record.status[0].toUpperCase() + record.status.slice(1)}</strong></div></div>)}</div>}</section>
       {message && <p className="settings-feedback" role="status">{message}</p>}
       {selectedId && selected && <div className="admin-review-overlay" role="dialog" aria-modal="true"><section className="admin-review-panel"><div className="admin-review-heading"><div><span className="eyebrow">Secure review</span><h2>{selected.name ?? "Rider verification"}</h2><p>{selected.email ?? selected.phone ?? "No contact details"}</p></div><button className="icon-close-button" type="button" onClick={closeReview} aria-label="Close review"><X size={20} /></button></div><div className="admin-detail-grid"><div><h3>Rider information</h3><AdminDetail label="Phone" value={selected.phone} /><AdminDetail label="Average rating" value={selected.ratingCount ? `${selected.averageRating.toFixed(1)} / 5` : "No ratings yet"} /><AdminDetail label="Ratings received" value={String(selected.ratingCount)} /><AdminDetail label="Date of birth" value={selected.verificationDateOfBirth} /><AdminDetail label="Address" value={selected.verificationAddress} /><AdminDetail label="Emergency contact" value={[selected.verificationEmergencyName, selected.verificationEmergencyPhone].filter(Boolean).join(" · ")} /></div><div><h3>Identity verification</h3><AdminDetail label="ID type" value={selected.verificationIdType?.replace("_", " ")} /><AdminDetail label="ID number" value={selected.verificationIdNumber} /><div className="admin-document-grid">{selected.idDocumentUrl && (selected.idDocumentContentType === "application/pdf" ? <a className="admin-pdf-preview" href={selected.idDocumentUrl} target="_blank" rel="noreferrer"><FileText size={24} /><span>Open government ID PDF</span></a> : <a href={selected.idDocumentUrl} target="_blank" rel="noreferrer"><img src={selected.idDocumentUrl} alt="Government ID document" /></a>)}{selected.selfieUrl && <a href={selected.selfieUrl} target="_blank" rel="noreferrer"><img src={selected.selfieUrl} alt="Rider selfie" /></a>}</div></div></div>{selected.verificationRejectionReason && <div className="admin-rejection-note"><strong>Previous rejection reason</strong><span>{selected.verificationRejectionReason}</span></div>}<div className="admin-review-actions">{selected.verificationStatus !== "approved" && <button className="primary-button" type="button" onClick={() => setDecision("approved")}>Approve Verification <Check size={16} /></button>}{selected.verificationStatus !== "rejected" && <button className="admin-danger-button" type="button" onClick={() => setDecision("rejected")}>Reject Verification <X size={16} /></button>}</div></section></div>}
-      {decision && <div className="admin-confirm-overlay" role="dialog" aria-modal="true"><section className="admin-confirm-card"><span className="eyebrow">{decision === "approved" ? "Confirm approval" : "Required before rejection"}</span><h2>{decision === "approved" ? "Approve Rider Verification?" : "Reason for rejection"}</h2><p>{decision === "approved" ? "This rider will be allowed to accept A9 ride requests." : "Tell the rider what needs to be corrected before they resubmit."}</p>{decision === "rejected" && <textarea value={rejectionReason} onChange={(event) => setRejectionReason(event.target.value)} placeholder="Enter reason..." rows={4} autoFocus /> }<div className="admin-confirm-actions"><button className="secondary-button" type="button" onClick={() => setDecision(null)}>Cancel</button><button className={decision === "approved" ? "primary-button" : "admin-danger-button"} type="button" onClick={() => void submitReview()} disabled={isSaving || (decision === "rejected" && !rejectionReason.trim())}>{isSaving ? "Saving..." : decision === "approved" ? "Approve" : "Reject Verification"}</button></div></section></div>}
+      {decision && <div className="admin-confirm-overlay" role="dialog" aria-modal="true"><section className="admin-confirm-card"><span className="eyebrow">{decision === "approved" ? "Confirm approval" : "Required before rejection"}</span><h2>{decision === "approved" ? "Approve Rider Verification?" : "Reason for rejection"}</h2><p>{decision === "approved" ? "This rider will be allowed to accept Kineo ride requests." : "Tell the rider what needs to be corrected before they resubmit."}</p>{decision === "rejected" && <textarea value={rejectionReason} onChange={(event) => setRejectionReason(event.target.value)} placeholder="Enter reason..." rows={4} autoFocus /> }<div className="admin-confirm-actions"><button className="secondary-button" type="button" onClick={() => setDecision(null)}>Cancel</button><button className={decision === "approved" ? "primary-button" : "admin-danger-button"} type="button" onClick={() => void submitReview()} disabled={isSaving || (decision === "rejected" && !rejectionReason.trim())}>{isSaving ? "Saving..." : decision === "approved" ? "Approve" : "Reject Verification"}</button></div></section></div>}
     </section>
   );
 }
@@ -3334,15 +3334,15 @@ function Help() {
     },
     {
       question: "What happens when one rider accepts my ride?",
-      answer: "The rider who accepts becomes your assigned rider. Your other pending ride requests are automatically cancelled, and the fare for the accepted ride is then secured in A9.",
+      answer: "The rider who accepts becomes your assigned rider. Your other pending ride requests are automatically cancelled, and the fare for the accepted ride is then secured in Kineo.",
     },
     {
       question: "What happens to my other ride requests?",
       answer: "Once one rider accepts, all your other pending requests are automatically cancelled. You are not charged for those cancelled requests.",
     },
     {
-      question: "When does A9 hold my payment?",
-      answer: "A9 secures the fare only after a rider accepts your ride. Before acceptance, no money is deducted from your wallet.",
+      question: "When does Kineo hold my payment?",
+      answer: "Kineo secures the fare only after a rider accepts your ride. Before acceptance, no money is deducted from your wallet.",
     },
     {
       question: "What happens if no rider accepts?",
@@ -3350,15 +3350,15 @@ function Help() {
     },
     {
       question: "Can I cancel a waiting ride?",
-      answer: "Use the existing A9 cancellation option if available. A waiting ride that has not been accepted does not create a held payment.",
+      answer: "Use the existing Kineo cancellation option if available. A waiting ride that has not been accepted does not create a held payment.",
     },
     {
       question: "When is the rider paid?",
-      answer: "The rider does not receive the money immediately after accepting. The fare remains secured by A9 until the ride is completed and the customer confirms completion. It then becomes part of the rider's earnings.",
+      answer: "The rider does not receive the money immediately after accepting. The fare remains secured by Kineo until the ride is completed and the customer confirms completion. It then becomes part of the rider's earnings.",
     },
     {
       question: "What if I have a problem during a ride?",
-      answer: "Use the available Safety & Help options in the A9 portal for guidance and support.",
+      answer: "Use the available Safety & Help options in the Kineo portal for guidance and support.",
     },
   ];
 
@@ -3367,7 +3367,7 @@ function Help() {
       <span className="eyebrow">Help center</span>
       <h2>Move with confidence.</h2>
       <p>
-        A9 uses consistent service locations so customers and riders share clear
+        Kineo uses consistent service locations so customers and riders share clear
         pickup and destination details.
       </p>
       <div className="help-faq">

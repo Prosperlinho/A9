@@ -342,7 +342,7 @@ async function resolveRideLocation(ctx: any, locationId: any, input: any) {
   }
   const location = await ctx.db.get(locationId);
   if (!location?.active || !schoolLocations.some((item) => item.slug === location.slug)) {
-    throw new Error("Select a valid A9 school location");
+    throw new Error("Select a valid Kineo school location");
   }
   const definition = schoolLocations.find((item) => item.slug === location.slug)!;
   return {
@@ -719,7 +719,7 @@ export async function holdRidePayment(ctx: any, student: any, ride: any, riderId
       userId: student._id,
       amount: -ride.fare,
       type: "ride_charge",
-      description: "Ride payment held by A9 after rider acceptance",
+      description: "Ride payment held by Kineo after rider acceptance",
       rideId: ride._id,
       createdAt: now,
       provider: "a9_wallet",
@@ -816,7 +816,7 @@ export const updateSchoolLocationCoordinates = mutation({
     }
     const location = await ctx.db.get(args.locationId);
     if (!location?.active || !schoolLocations.some((item) => item.slug === location.slug)) {
-      throw new Error("A9 school location not found");
+      throw new Error("Kineo school location not found");
     }
     await ctx.db.patch(location._id, { latitude: args.latitude, longitude: args.longitude });
     return null;
@@ -954,7 +954,7 @@ export const startNegotiation = mutation({
       userId: student._id,
       type: "ride_offer",
       title: "A rider joined your negotiation room",
-      body: (rider.name ?? "An A9 rider") + " joined your ride request. You can now exchange price offers.",
+      body: (rider.name ?? "A Kineo rider") + " joined your ride request. You can now exchange price offers.",
       rideId: ride._id,
       destination: "booking",
       createdAt: now,
@@ -1456,7 +1456,7 @@ export const updateStatus = mutation({
       ? await ctx.db.query("payments").withIndex("by_ride", (q: any) => q.eq("rideId", ride._id)).first()
       : null;
     if (args.status === "awaiting_confirmation" && (!payment || payment.status !== "paid"))
-      throw new Error("Confirmed A9 payment ledger record not found");
+      throw new Error("Confirmed Kineo payment ledger record not found");
     await ctx.db.patch(args.rideId, {
       status: args.status,
       completionRequestedAt: args.status === "awaiting_confirmation" ? Date.now() : ride.completionRequestedAt,
@@ -1543,7 +1543,7 @@ export const confirmRideCompletion = mutation({
     const rider = await ctx.db.get(ride.riderId);
     if (rider?.activeRideId === ride._id) await ctx.db.patch(rider._id, { activeRideId: undefined });
     await ctx.db.insert("auditEvents", { category: "ride", action: "ride_completed", status: "completed", actorId: student._id, riderId: ride.riderId, rideId: ride._id, paymentId: payment._id, createdAt: confirmedAt });
-    await ctx.db.insert("auditEvents", { category: "financial", action: "ride_payment_settled", status: "released_to_rider_earnings", actorId: student._id, riderId: ride.riderId, rideId: ride._id, paymentId: payment._id, reason: `${ride.fare} NGN released from A9 held payment to rider earnings`, createdAt: confirmedAt });
+    await ctx.db.insert("auditEvents", { category: "financial", action: "ride_payment_settled", status: "released_to_rider_earnings", actorId: student._id, riderId: ride.riderId, rideId: ride._id, paymentId: payment._id, reason: `${ride.fare} NGN released from Kineo held payment to rider earnings`, createdAt: confirmedAt });
     return null;
   },
 });

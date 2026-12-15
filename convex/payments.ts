@@ -128,7 +128,7 @@ export const payRideFromWallet = mutation({
       userId: student._id,
       amount: -ride.fare,
       type: "ride_charge",
-      description: "Ride payment held by A9",
+      description: "Ride payment held by Kineo",
       rideId: ride._id,
       createdAt: now,
       provider: "a9_wallet",

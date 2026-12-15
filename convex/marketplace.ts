@@ -80,7 +80,7 @@ async function submitRideOfferHandler(ctx: any, args: { rideId: any; fare: numbe
       userId: ride.userId,
       type: "ride_offer",
       title: "A rider has offered a price",
-      body: `${rider.name ?? "An A9 rider"} offered ₦${args.fare.toLocaleString("en-NG")} for your trip. Tap to review.`,
+      body: `${rider.name ?? "A Kineo rider"} offered ₦${args.fare.toLocaleString("en-NG")} for your trip. Tap to review.`,
       rideId: ride._id,
       offerId,
       destination: "dashboard",

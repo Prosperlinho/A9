@@ -467,7 +467,7 @@ export const setRiderAvailability = mutation({
           userId: ride.userId,
           type: "offer_closed",
           title: "Rider offer withdrawn",
-          body: `${user.name ?? "An A9 rider"} is no longer available for this request.`,
+          body: `${user.name ?? "A Kineo rider"} is no longer available for this request.`,
           rideId: ride._id,
           offerId: offer._id,
           destination: "dashboard",
