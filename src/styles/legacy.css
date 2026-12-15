@@ -368,3 +368,65 @@ footer{background:transparent;color:#8fa7bc;border-top:1px solid rgba(174,204,22
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-thumb{background:rgba(117,226,204,.35);border-radius:999px}
 ::-webkit-scrollbar-track{background:rgba(7,19,33,.6)}
+
+/* ===== Landing palette fixes: solid surfaces, readable contrast ===== */
+.app-shell{
+  min-height:100vh;color:var(--ink);
+  background:
+    radial-gradient(circle at 78% 4%,rgba(24,91,128,.34),transparent 30%),
+    radial-gradient(circle at 6% 96%,rgba(20,53,91,.42),transparent 34%),
+    linear-gradient(135deg,#071321 0%,#0a1a2c 54%,#08111f 100%);
+}
+.workspace,.rider-dashboard,.settings-page,.verification-page,
+.student-dashboard,.booking-page,.wallet-page,.help-page,.admin-page{background:transparent;color:var(--ink)}
+:root{--muted:#b7c9da}
+.app-shell p,.app-shell small{color:#b7c9da}
+.app-shell label{color:#9fb6c9}
+/* Solid (not translucent) cards so text never bleeds through */
+.booking-card,.estimate-card,.request-card,.earnings-card,.metric-card,.admin-table,
+.wallet-page-transactions,.rider-status-banner,.rider-dashboard-section,
+.rider-request-card,.rider-active-card,.rider-metric,.rider-empty-state,
+.rider-safety-panel,.verification-state-card,.verification-admin-item,
+.settings-card,.rider-card,.empty-rider-state,.review-card,.success-card,
+.detail-row,.location-selection,.school-location-menu,.negotiation-room,
+.negotiation-route,.ride-cancel-modal,.admin-verification-card,.admin-metric,
+.student-home-panel,.student-booking-panel,.rider-command-panel,
+.rider-earnings-panel,.rider-recent-panel,.rider-finance-panel,
+.rider-confidence-panel,.help-faq-item,.verification-panel,.auth-form,
+.reset-panel,.join-form,.register-form,.quick-access-panel,.recent-ride-row,
+.selected-rider-card,.estimate-details,.booking-map-card,.admin-confirm-card,
+.admin-review-panel,.verification-modal,.student-rating-card,.ride-payment-panel,
+.student-completion-card,.student-dashboard-section,.role-card{
+  background:linear-gradient(145deg,#12314f,#0a1d31);
+}
+.student-completion-details span{background:rgba(255,255,255,.06);color:#9fb6c9;border-color:rgba(174,204,226,.16)}
+/* Notification panel: fully opaque */
+.notifications-panel{
+  background:#0b2036;border:1px solid rgba(117,226,204,.28);
+  box-shadow:0 28px 70px rgba(0,0,0,.55);scrollbar-width:thin;
+  scrollbar-color:rgba(117,226,204,.4) transparent;
+}
+.notifications-panel::-webkit-scrollbar{width:6px}
+.notification-item.unread{background:rgba(117,226,204,.1);border-radius:10px;padding-left:10px;padding-right:10px}
+.notification-item p{color:#c3d4e4}
+.notification-item small{color:#8fa7bc}
+/* Footer: dark, readable */
+footer{background:#071321;color:#a9bdcf;border-top:1px solid rgba(174,204,226,.14)}
+footer span{color:#a9bdcf}
+footer .a9-brand-word{color:#f5f8fc}
+/* Logo tile keeps its square shape */
+.a9-brand{flex:none}
+.a9-brand-badge{flex:none;aspect-ratio:1/1;object-fit:contain}
+/* Inputs solid */
+.app-shell input,.app-shell select,.app-shell textarea{background:#081a2c}
+.app-shell input:disabled,.app-shell input[readonly]{color:#8fa7bc;background:#0a2138}
+/* Wallet / hero panels in landing blues, not green */
+.student-wallet-card,.wallet-page-balance,.wallet-card{
+  background:linear-gradient(145deg,#16405f,#0a1d31 72%);color:#edf4ff;
+}
+.student-booking-panel,.student-dashboard-section{
+  background:linear-gradient(145deg,#12314f,#0a1d31);border-color:rgba(117,226,204,.22);
+}
+.student-dashboard .eyebrow,.student-booking-panel .eyebrow,.student-wallet-card .eyebrow{color:#75e2cc}
+.student-wallet-label,.student-wallet-empty,.student-wallet-transaction span small{color:#a9bdcf}
+.student-wallet-activity-heading button{color:#75e2cc}
