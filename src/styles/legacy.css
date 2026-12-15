@@ -233,3 +233,138 @@ body{background:var(--page)}
 .ride-live-summary span{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .ride-live-summary strong{font-size:15px}
 @media(max-width:560px){.ride-live-summary{grid-template-columns:1fr;gap:2px}.ride-live-summary strong{margin-bottom:8px}}
+
+/* ===== Kineo landing palette across the whole app =====
+   Deep navy #071321, teal #75e2cc, sky #8dd9ff, mint #a6f1e0 */
+:root{
+  --ink:#edf4ff;--muted:#a9bdcf;--line:rgba(174,204,226,.16);
+  --paper:#0d2138;--green:#75e2cc;--deep:#071321;--coral:#ff9d8a;
+  --surface:#102a44;--shadow:0 24px 60px rgba(0,0,0,.35);
+  --soft-shadow:0 14px 34px rgba(0,0,0,.28);
+  color:#edf4ff;background:#071321;
+}
+body{
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 78% 8%,rgba(24,91,128,.34),transparent 30%),
+    radial-gradient(circle at 8% 92%,rgba(20,53,91,.42),transparent 34%),
+    linear-gradient(135deg,#071321 0%,#0a1a2c 54%,#08111f 100%);
+  background-attachment:fixed;
+}
+.app-shell{color:var(--ink)}
+.app-shell h1,.app-shell h2,.app-shell h3,.app-shell h4,.app-shell strong{color:var(--ink)}
+.app-shell p,.app-shell small,.app-shell label{color:var(--muted)}
+.app-shell a{color:#75e2cc}
+.eyebrow{color:#75e2cc}
+.green-text{color:#75e2cc}
+
+/* Header / navigation */
+.topbar{background:rgba(7,19,33,.86);border-bottom:1px solid rgba(174,204,226,.13);backdrop-filter:blur(14px)}
+.brand,.a9-brand-word{color:#f5f8fc}
+.nav-links button,.profile-button,.menu-button{color:#a9bdcf;background:none}
+.nav-links button:hover,.profile-button:hover{color:#75e2cc}
+.nav-links .nav-book-link{background:linear-gradient(135deg,#a6f1e0,#79c9ff);color:#061522;border-color:transparent;box-shadow:0 12px 32px rgba(71,191,218,.22)}
+.nav-links.open{background:rgba(8,24,40,.97);border-bottom-color:rgba(174,204,226,.16)}
+.avatar,.table-avatar,.settings-avatar,.admin-rider-avatar,.rider-command-avatar{background:linear-gradient(135deg,rgba(117,226,204,.28),rgba(121,201,255,.22));color:#dff8f1;border-color:rgba(117,226,204,.3)}
+.notifications-trigger{background:rgba(255,255,255,.05);border-color:rgba(180,211,232,.22);color:#edf4ff}
+.notifications-trigger:hover{border-color:#75e2cc;color:#75e2cc}
+
+/* Surfaces: cards, panels, sections, modals */
+.booking-card,.estimate-card,.request-card,.earnings-card,.metric-card,.admin-table,
+.wallet-page-transactions,.rider-status-banner,.rider-dashboard-section,
+.rider-request-card,.rider-active-card,.rider-metric,.rider-empty-state,
+.rider-safety-panel,.verification-state-card,.verification-admin-item,
+.settings-card,.settings-profile-summary,.rider-card,.empty-rider-state,
+.review-card,.success-card,.detail-row,.location-selection,.school-location-menu,
+.negotiation-room,.negotiation-route,.notifications-panel,.ride-cancel-modal,
+.admin-verification-card,.admin-metric,.student-home-panel,.student-booking-panel,
+.student-wallet-card,.rider-command-panel,.rider-earnings-panel,.rider-recent-panel,
+.rider-finance-panel,.rider-confidence-panel,.rider-safety-panel,.help-faq-item,
+.verification-panel,.auth-form,.reset-panel,.join-form,.register-form,
+.quick-access-panel,.recent-ride-row,.selected-rider-card,.estimate-details,
+.booking-map-card,.wallet-card,.admin-confirm-card,.admin-review-panel,
+.verification-modal,.confirm-modal,.student-rating-card,.ride-payment-panel{
+  background:linear-gradient(145deg,rgba(20,52,79,.72),rgba(7,18,32,.78));
+  border:1px solid rgba(164,205,230,.18);
+  color:var(--ink);
+  box-shadow:inset 0 1px rgba(255,255,255,.06),0 22px 50px rgba(0,0,0,.28);
+}
+.location-selection.selected{border-color:#75e2cc;background:rgba(117,226,204,.12);box-shadow:inset 0 0 0 1px #75e2cc}
+.school-location-group-title{background:#0d2138;color:#8fa7bc}
+.notification-item{border-top-color:rgba(174,204,226,.14)}
+.notification-item.unread{background:rgba(117,226,204,.08)}
+.notification-item button{color:#75e2cc;background:rgba(117,226,204,.12)}
+.search-results,.admin-earnings-row,.admin-rider-row,.table-row,.detail-row{border-color:rgba(174,204,226,.14)}
+.search-results{background:rgba(8,24,40,.9)}
+footer{background:transparent;color:#8fa7bc;border-top:1px solid rgba(174,204,226,.12)}
+.bottom-band{background:linear-gradient(145deg,rgba(20,52,79,.72),rgba(7,18,32,.8));color:var(--ink)}
+
+/* Forms */
+.app-shell input,.app-shell select,.app-shell textarea,
+.verification-fields input,.verification-fields select,
+.booking-form-card input,.booking-form-card select,
+.settings-form-grid input,.settings-form-stack input,
+.admin-search,.admin-location-coordinate-form input,.admin-location-coordinate-form select,
+.negotiation-counter-form input,.rider-request-actions input,
+.student-issue-form textarea,.student-rating-feedback textarea,
+.nationwide-location-form input,.school-location-search,.admin-confirm-card textarea{
+  background:rgba(7,19,33,.66);color:var(--ink);
+  border:1px solid rgba(180,211,232,.22);
+}
+.app-shell input::placeholder,.app-shell textarea::placeholder{color:#7e97ad}
+.app-shell input:focus,.app-shell select:focus,.app-shell textarea:focus{
+  border-color:#75e2cc;outline:none;box-shadow:0 0 0 3px rgba(117,226,204,.18);
+}
+.app-shell select option{background:#0d2138;color:#edf4ff}
+.settings-form-grid input:read-only,.verification-fields input[readonly]{background:rgba(255,255,255,.05);color:#8fa7bc}
+.field-icon{background:rgba(117,226,204,.14);color:#75e2cc}
+.field-icon.destination{background:rgba(255,157,138,.16);color:#ffb39d}
+.school-location-trigger{background:rgba(7,19,33,.66);color:var(--ink);border-color:rgba(180,211,232,.22)}
+.school-location-trigger:hover,.school-location-selector.open .school-location-trigger{border-color:#75e2cc;background:rgba(117,226,204,.08)}
+
+/* Buttons */
+.primary-button,.student-book-button,.wallet-action-primary,.join-continue,.progress-button{
+  background:linear-gradient(135deg,#a6f1e0,#79c9ff);color:#061522;
+  box-shadow:0 12px 32px rgba(71,191,218,.22);border-color:transparent;
+}
+.primary-button:hover,.student-book-button:hover{background:linear-gradient(135deg,#b8f6e8,#8dd9ff)}
+.secondary-button,.wallet-action-secondary,.rider-more-requests,.availability-control{
+  background:rgba(255,255,255,.05);color:#e7f1fa;border:1px solid rgba(180,211,232,.24);
+}
+.secondary-button:hover,.wallet-action-secondary:hover{border-color:#75e2cc;color:#75e2cc}
+.text-button,.auth-switch-link{color:#75e2cc}
+.admin-danger-button,.settings-signout{background:rgba(255,157,138,.12);color:#ffb39d;border:1px solid rgba(255,157,138,.3)}
+.role-card{background:linear-gradient(145deg,rgba(20,52,79,.72),rgba(7,18,32,.78));border:1px solid rgba(164,205,230,.18);color:var(--ink)}
+.role-card:hover,.role-card.selected{border-color:#75e2cc;box-shadow:0 0 0 1px #75e2cc,0 18px 40px rgba(0,0,0,.3)}
+.mode-switch,.admin-filters,.settings-preference{background:rgba(255,255,255,.05);border-color:rgba(180,211,232,.18)}
+.mode-switch button,.admin-filter{color:#a9bdcf;background:none}
+.mode-switch button.active,.admin-filter.active{background:linear-gradient(135deg,#a6f1e0,#79c9ff);color:#061522}
+
+/* Pills, badges, status */
+.ride-status-pill,.live-tag,.settings-role-badge,.verification-badge{
+  background:rgba(117,226,204,.14);color:#a6f1e0;border:1px solid rgba(117,226,204,.28);
+}
+.verification-badge--warning{background:rgba(255,214,140,.14);color:#ffd68c;border-color:rgba(255,214,140,.3)}
+.verification-badge--danger,.payment-error,.form-error,.ride-action-error,
+.verification-error-message,.admin-rejection-note,.settings-feedback{
+  background:rgba(255,157,138,.12);color:#ffb39d;border-color:rgba(255,157,138,.3);
+}
+.payment-success,.verification-success-message,.reset-message{
+  background:rgba(117,226,204,.12);color:#a6f1e0;border-color:rgba(117,226,204,.3);
+}
+.pulse-dot,.landing-nav-dot{background:#75e2cc;box-shadow:0 0 12px #75e2cc}
+.success-icon{background:linear-gradient(135deg,rgba(166,241,224,.3),rgba(121,201,255,.25));color:#a6f1e0}
+.transaction-dot{background:#75e2cc}
+.transaction-dot.debit{background:#ff9d8a}
+.mini-bars i{background:linear-gradient(180deg,#79c9ff,#75e2cc)}
+
+/* Hero / dashboard accents */
+.hero h1 em,.student-home-copy h1 em{color:#8dd9ff}
+.wallet-card,.student-wallet-card,.rider-hero-earning{
+  background:linear-gradient(145deg,rgba(24,91,128,.55),rgba(7,18,32,.85));
+}
+.map-preview,.booking-map-surface,.live-map-surface{border:1px solid rgba(164,205,230,.2)}
+.leaflet-container{background:#0a1a2c}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(117,226,204,.35);border-radius:999px}
+::-webkit-scrollbar-track{background:rgba(7,19,33,.6)}
